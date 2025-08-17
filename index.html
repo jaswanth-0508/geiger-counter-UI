@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Geiger Counter UI</title>
+<style>
+  body {
+    background: #111;
+    color: #0f0;
+    font-family: "Courier New", monospace;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .counter {
+    background: #222;
+    border: 6px solid #555;
+    border-radius: 20px;
+    width: 400px;
+    height: 300px;
+    box-shadow: 0 0 40px rgba(0,255,0,0.4);
+    padding: 20px;
+    position: relative;
+  }
+
+  .screen {
+    background: #000;
+    border: 2px inset #444;
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    color: #0f0;
+    margin-bottom: 20px;
+    font-size: 20px;
+  }
+
+  .meter {
+    position: relative;
+    width: 100%;
+    height: 100px;
+    background: #111;
+    border: 2px solid #444;
+    border-radius: 100px 100px 0 0;
+    overflow: hidden;
+  }
+
+  .scale {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 20px;
+    background: linear-gradient(to right, green 30%, yellow 60%, red 90%);
+  }
+
+  .needle {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    height: 90px;
+    background: red;
+    transform-origin: bottom center;
+    transform: rotate(-90deg);
+    transition: transform 0.3s ease-out;
+  }
+
+  .label {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 8px;
+    color: #ccc;
+  }
+</style>
+</head>
+<body>
+  <div class="counter">
+    <div class="screen">
+      <div id="cpm">CPM: 000</div>
+      <div id="usvh">µSv/h: 0.00</div>
+    </div>
+    <div class="meter">
+      <div class="needle" id="needle"></div>
+      <div class="scale"></div>
+    </div>
+    <div class="label">Radiation Level</div>
+  </div>
+
+<script>
+  const needle = document.getElementById("needle");
+  const cpmDisplay = document.getElementById("cpm");
+  const usvhDisplay = document.getElementById("usvh");
+
+  function randomRadiation() {
+    // Fake CPM range 10–500
+    let cpm = Math.floor(10 + Math.random() * 490);
+    let usvh = (cpm * 0.0057).toFixed(2); // conversion approx
+
+    // Move needle (-90° to +90°)
+    let angle = (cpm / 500) * 180 - 90;
+    needle.style.transform = `rotate(${angle}deg)`;
+
+    // Update text
+    cpmDisplay.textContent = "CPM: " + cpm;
+    usvhDisplay.textContent = "µSv/h: " + usvh;
+
+    // (Optional) Play click sound
+    // new Audio("click.mp3").play();
+  }
+
+  setInterval(randomRadiation, 1000);
+</script>
+</body>
+</html>
